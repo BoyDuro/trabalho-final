@@ -329,7 +329,7 @@ class Service:
     def cliente_criar_admin():
         for c in Service.cliente_listar():
             if c.get_email() == "admin": return
-        Service.cliente_inserir("admin", "admin", "fone", "1234")
+        Service.cliente_inserir("admin", "admin", "fone", "1234", None)
 
     @staticmethod
     def alterar_senha(senha):
