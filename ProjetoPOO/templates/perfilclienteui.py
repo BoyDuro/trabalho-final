@@ -6,9 +6,9 @@ class PerfilClienteUI:
     def cliente_main():
         st.header("Meus Dados")
         st.write('Foto de perfil')
+        op = Service.cliente_listar_id(st.session_state["usuario_id"])
         st.image(op.get_foto(), width=150)
         foto = st.file_uploader('Nova foto', type=['png', 'jpg', 'jpeg'])
-        op = Service.cliente_listar_id(st.session_state["usuario_id"])
         nome = st.text_input("Informe o novo nome", op.get_nome())
         email = st.text_input("Informe o novo e-mail", op.get_email())
         fone = st.text_input("Informe o novo fone", op.get_fone())
