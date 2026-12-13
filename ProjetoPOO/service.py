@@ -112,10 +112,9 @@ class Service:
         HorarioDAO().atualizar(obj)
     @staticmethod
     def horario_excluir(id):
-        for h in Service.horario_listar():
-            if h.get_id_cliente() != 0 and h.get_confirmado() != True: raise ValueError("Um cliente já agendou esse horário. Impossível exclui-lo")
+        h = Service.horario_listar_id(id)
+        if h.get_id_cliente() != None: raise ValueError("Um cliente já agendou esse horário. Impossível excluí-lo")
         HorarioDAO().excluir(id)
-
     @staticmethod
     def horario_indisponibiliziar(id):
         obj = Service.horario_listar_id(id)
@@ -204,7 +203,7 @@ class Service:
 
     @staticmethod
     def atendimento_inserir(data, queixa_principal, historico_saude, avaliacao, prescricao, id_horario):
-        data_horario = data.get_data()
+        data_horario = data
         obj = Atendimento(0, data_horario, queixa_principal, historico_saude, avaliacao, prescricao)
         obj.set_id_horario(id_horario)
         obj.set_total(0)
@@ -333,7 +332,7 @@ class Service:
 
     @staticmethod
     def alterar_senha(senha):
-        Service.cliente_atualizar(1, "admin", "admin", "fone", senha)
+        Service.cliente_atualizar(1, "admin", "admin", "fone", senha, None)
 
     @staticmethod
     def cliente_autenticar(email, senha):

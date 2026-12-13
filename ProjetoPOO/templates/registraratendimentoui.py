@@ -44,7 +44,7 @@ class RegistrarAtendimentoUI():
                     id_atendimento = st.session_state["id_atendimento"]
                     id_horario = data_atendimento.get_id()
 
-                    Service.atendimento_atualizar(id_atendimento,data_atendimento,queixa_principal,historico_saude,avaliacao_clinica,prescricao,id_horario, a.get_total(), a.get_pago())
+                    Service.atendimento_atualizar(id_atendimento, data_atendimento.get_data(), queixa_principal, historico_saude, avaliacao_clinica, prescricao, id_horario, a.get_total(), a.get_pago(), a.get_nota())
                     del st.session_state["id_atendimento"]
 
                     st.success("Atendimento registrado com sucesso")

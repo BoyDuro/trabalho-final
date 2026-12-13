@@ -83,7 +83,7 @@ class ManterAtendimentoUI:
                 prescricao = st.text_input("Informe a nova prescrição médica")
 
                 if "id_atendimento" not in st.session_state:
-                    if st.button("Abrir Atendimento"):
+                    if st.button("Atualizar Atendimento"):
                         st.session_state["id_atendimento"] = atendimento_velho.get_id()
                         st.success("Atendimento aberto com sucesso")
                         time.sleep(2)
