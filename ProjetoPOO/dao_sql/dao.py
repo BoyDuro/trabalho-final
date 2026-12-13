@@ -1,10 +1,11 @@
+import os
 import sqlite3
 from abc import ABC, abstractmethod
 
 class DAO(ABC):
     def __init__(self):
         self.conn = None
-        self.nome_bd = 'agenda.db'
+        self.nome_bd = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'agenda.db')
 
     def abrir(self):
         self.conn = sqlite3.connect(self.nome_bd)

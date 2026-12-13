@@ -7,7 +7,10 @@ class AlterarSenhaUI():
         st.header("Alterar Senha")
         senha_nova = st.text_input("Informe a nova senha", type="password")
         if st.button("Inserir"):
-            Service.alterar_senha(senha_nova)
-            st.success("Senha alterada com sucesso")
-            time.sleep(2)
-            st.rerun()
+            try:
+                Service.alterar_senha(senha_nova)
+                st.success("Senha alterada com sucesso")
+                time.sleep(2)
+                st.rerun()
+            except ValueError as erro:
+                st.error(erro)

@@ -25,15 +25,15 @@ class ManterProfissionalUI:
         email = st.text_input("Informe o e-mail")
         especialidade = st.text_input("Informe a especialidade")
         senha = st.text_input("Informe a senha", type="password")
-        if foto: imagem = foto.getvalue()
+        imagem = foto.getvalue() if foto else None
         if st.button("Inserir"):
             try:
                 Service.profissional_inserir(nome, email, especialidade, senha, imagem)
                 st.success("Profissional inserido com sucesso")
+                time.sleep(2)
+                st.rerun()
             except ValueError as erro:
                 st.error(erro)
-            time.sleep(2)
-            st.rerun()
     def atualizar():
         profissionais = Service.profissional_listar()
         if len(profissionais) == 0: st.write("Nenhum profissional cadastrado")
@@ -50,10 +50,10 @@ class ManterProfissionalUI:
                     id = op.get_id()
                     Service.profissional_atualizar(id, nome, email, especialidade, senha, imagem)
                     st.success("Profissional atualizado com sucesso")
+                    time.sleep(2)
+                    st.rerun()
                 except ValueError as erro:
                     st.error(erro)
-                time.sleep(2)
-                st.rerun()
     def excluir():
         profissionais = Service.profissional_listar()
         if len(profissionais) == 0: st.write("Nenhum profissional cadastrado")
@@ -64,8 +64,8 @@ class ManterProfissionalUI:
                     id = op.get_id()
                     Service.profissional_excluir(id)
                     st.success("Profissional excluído com sucesso")
+                    time.sleep(2)
+                    st.rerun()
                 except ValueError as erro:
                     st.error(erro)
-                time.sleep(2)
-                st.rerun()
 

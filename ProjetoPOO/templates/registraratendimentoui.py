@@ -21,32 +21,40 @@ class RegistrarAtendimentoUI():
 
             if "id_atendimento" not in st.session_state:
                 if st.button("Abrir Atendimento"):
-                    atendimento = Service.atendimento_inserir(data_atendimento.get_data(), queixa_principal, historico_saude, avaliacao_clinica, prescricao, data_atendimento.get_id())
-                    st.session_state["id_atendimento"] = atendimento.get_id()
-                    st.success("Atendimento aberto com sucesso")
-                    time.sleep(2)
-                    st.rerun()
+                    try:
+                        atendimento = Service.atendimento_inserir(data_atendimento.get_data(), queixa_principal, historico_saude, avaliacao_clinica, prescricao, data_atendimento.get_id())
+                        st.session_state["id_atendimento"] = atendimento.get_id()
+                        st.success("Atendimento aberto com sucesso")
+                        time.sleep(2)
+                        st.rerun()
+                    except ValueError as erro:
+                        st.error(erro)
             else:
                 id_atendimento = st.session_state["id_atendimento"]
                 st.subheader("Serviços Realizados")
                 with st.container(border=True):
-                    servico_realizado = st.selectbox("Informe o(s) serviço(s) realizado(s)", servicos)
-                    quantidade = st.number_input("Informe a quantidade de serviços realizados", min_value=0, step=1)
-                    if st.button("Adicionar Serviços"):
-                        st.write("ID Atendimento:", id_atendimento)
-                        st.write("ID Serviço:", servico_realizado.get_id())
-                        Service.atendimentoitem_inserir(quantidade, servico_realizado.get_valor(), id_atendimento, servico_realizado.get_id())
-                        Service.atendimento_valor(id_atendimento)
-                        st.success("Serviço adicionado com sucesso")
-                    Service.atendimentoitem_listar()
+                    if len(servicos) == 0:
+                        st.write("Nenhum serviço cadastrado")
+                    else:
+                        servico_realizado = st.selectbox("Informe o(s) serviço(s) realizado(s)", servicos)
+                        quantidade = st.number_input("Informe a quantidade de serviços realizados", min_value=0, step=1)
+                        if st.button("Adicionar Serviços"):
+                            st.write("ID Atendimento:", id_atendimento)
+                            st.write("ID Serviço:", servico_realizado.get_id())
+                            Service.atendimentoitem_inserir(quantidade, servico_realizado.get_valor(), id_atendimento, servico_realizado.get_id())
+                            Service.atendimento_valor(id_atendimento)
+                            st.success("Serviço adicionado com sucesso")
                 if st.button("Inserir"):
-                    a = Service.atendimento_listar_id(id_atendimento)
-                    id_atendimento = st.session_state["id_atendimento"]
-                    id_horario = data_atendimento.get_id()
+                    try:
+                        a = Service.atendimento_listar_id(id_atendimento)
+                        id_horario = data_atendimento.get_id()
 
-                    Service.atendimento_atualizar(id_atendimento, data_atendimento.get_data(), queixa_principal, historico_saude, avaliacao_clinica, prescricao, id_horario, a.get_total(), a.get_pago(), a.get_nota())
-                    del st.session_state["id_atendimento"]
+                        Service.atendimento_atualizar(id_atendimento, data_atendimento.get_data(), queixa_principal, historico_saude, avaliacao_clinica, prescricao, id_horario, a.get_total(), a.get_pago(), a.get_nota())
+                        Service.horario_indisponibiliziar(id_horario)
+                        del st.session_state["id_atendimento"]
 
-                    st.success("Atendimento registrado com sucesso")
-                    time.sleep(2)
-                    st.rerun()
+                        st.success("Atendimento registrado com sucesso")
+                        time.sleep(2)
+                        st.rerun()
+                    except ValueError as erro:
+                        st.error(erro)

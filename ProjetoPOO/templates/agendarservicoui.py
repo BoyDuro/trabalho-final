@@ -14,9 +14,11 @@ class AgendarServicoUI:
             else:
                 horario = st.selectbox("Informe o horário", horarios)
                 servicos = Service.servico_listar()
-                servico = st.selectbox("Informe o serviço", servicos)
-                if st.button("Agendar"):
-                    Service.horario_atualizar(horario.get_id(), horario.get_data(), False, st.session_state["usuario_id"], servico.get_id(), profissional.get_id())
-                    st.success("Horário agendado com sucesso")
-                    time.sleep(2)
-                    st.rerun()
+                if len(servicos) == 0: st.write("Nenhum serviço cadastrado")
+                else:
+                    servico = st.selectbox("Informe o serviço", servicos)
+                    if st.button("Agendar"):
+                        Service.horario_atualizar(horario.get_id(), horario.get_data(), False, st.session_state["usuario_id"], servico.get_id(), profissional.get_id())
+                        st.success("Horário agendado com sucesso")
+                        time.sleep(2)
+                        st.rerun()

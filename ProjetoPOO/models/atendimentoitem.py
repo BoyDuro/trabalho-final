@@ -3,18 +3,18 @@ class AtendimentoItem:
         self.set_id(id)
         self.set_qtd(qtd)
         self.set_valor(valor)
-        self.set_id_atendimento(0)
-        self.set_id_servico(0)
+        self.set_id_atendimento(None)
+        self.set_id_servico(None)
         
     
     def set_id(self, id):
-        if id < 0: raise ValueError("Id deve ser positivo")
+        if id is not None and id < 0: raise ValueError("Id deve ser positivo")
         self.__id = id
     def set_qtd(self, qtd):
         if qtd < 0: raise ValueError("Quantidade deve ser positiva")
         self.__qtd = qtd
     def set_valor(self, valor):
-        if valor < 0: raise ValueError("Valor deve ser positivo")
+        if valor is not None and valor < 0: raise ValueError("Valor deve ser positivo")
         self.__valor = valor
     def set_id_atendimento(self, id_atendimento): self.__id_atendimento = id_atendimento
     def set_id_servico(self, id_servico): self.__id_servico = id_servico

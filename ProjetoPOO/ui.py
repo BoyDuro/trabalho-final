@@ -6,19 +6,22 @@ class UI:
     def main():
         op = 0
         while op != 13:
-            op = UI.menu()
-            if op == 1: UI.cliente_inserir()
-            if op == 2: UI.cliente_listar()
-            if op == 3: UI.cliente_atualizar()
-            if op == 4: UI.cliente_excluir()
-            if op == 5: UI.servico_inserir()
-            if op == 6: UI.servico_listar()
-            if op == 7: UI.servico_atualizar()
-            if op == 8: UI.servico_excluir()
-            if op == 9: UI.horario_inserir()
-            if op == 10: UI.horario_listar()
-            if op == 11: UI.horario_atualizar()
-            if op == 12: UI.horario_excluir()
+            try:
+                op = UI.menu()
+                if op == 1: UI.cliente_inserir()
+                if op == 2: UI.cliente_listar()
+                if op == 3: UI.cliente_atualizar()
+                if op == 4: UI.cliente_excluir()
+                if op == 5: UI.servico_inserir()
+                if op == 6: UI.servico_listar()
+                if op == 7: UI.servico_atualizar()
+                if op == 8: UI.servico_excluir()
+                if op == 9: UI.horario_inserir()
+                if op == 10: UI.horario_listar()
+                if op == 11: UI.horario_atualizar()
+                if op == 12: UI.horario_excluir()
+            except ValueError as erro:
+                print("Erro:", erro)
 
     @staticmethod
     def menu():
@@ -38,7 +41,8 @@ class UI:
         nome = input("Informe o nome: ")
         email = input("Informe o e-mail: ")
         fone = input("Informe o telefone: ")
-        Service.cliente_inserir(nome, email, fone)
+        senha = input("Informe a senha: ")
+        Service.cliente_inserir(nome, email, fone, senha, None)
 
     @staticmethod
     def cliente_listar():
@@ -46,12 +50,13 @@ class UI:
 
     @staticmethod
     def cliente_atualizar():
-        for obj in Service().cliente_listar(): print(obj)
+        for obj in Service.cliente_listar(): print(obj)
         id = int(input("Informe o id do cliente a ser atualizado: "))
         nome = input("Informe o novo nome: ")
         email = input("Informe o novo e-mail: ")
         fone = input("Informe o novo telefone: ")
-        Service.cliente_atualizar(id, nome, email, fone)
+        senha = input("Informe a nova senha: ")
+        Service.cliente_atualizar(id, nome, email, fone, senha, None)
 
     @staticmethod
     def cliente_excluir():
@@ -88,7 +93,7 @@ class UI:
     def horario_inserir():
         #id = int(input("Informe o id: "))
         data = datetime.strptime(input("Informe o horário: "), "%d/%m/%Y %H:%M")
-        Service.horario_inserir(data)
+        Service.horario_inserir(data, False, None, None, None)
 
     @staticmethod
     def horario_listar():
@@ -99,7 +104,7 @@ class UI:
         for obj in Service.horario_listar(): print(obj)
         id = int(input("Informe o id do horário a ser atualizado: "))
         data = datetime.strptime(input("Informe o novo horário: "), "%d/%m/%Y %H:%M")
-        Service.horario_atualizar(id, data)
+        Service.horario_atualizar(id, data, False, None, None, None)
 
     @staticmethod
     def horario_excluir():

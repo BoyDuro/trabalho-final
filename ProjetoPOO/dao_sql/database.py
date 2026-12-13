@@ -1,7 +1,8 @@
+import os
 import sqlite3
 class Database:
     conn = None
-    nome_bd = "agenda.db"
+    nome_bd = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "agenda.db")
     @classmethod
     def abrir(cls):
         cls.conn = sqlite3.connect(cls.nome_bd)

@@ -46,10 +46,10 @@ class ManterHorarioUI:
             try:
                 Service.horario_inserir(datetime.strptime(data, "%d/%m/%Y %H:%M"), confirmado, id_cliente, id_servico, id_profissional)
                 st.success("Horário inserido com sucesso")
+                time.sleep(2)
+                st.rerun()
             except ValueError as erro:
                 st.error(erro)
-            time.sleep(2)
-            st.rerun()
     def atualizar():
         horario = Service.horario_listar()
         if len(horario) == 0: st.write("Nenhum horário cadastrado")
@@ -76,10 +76,10 @@ class ManterHorarioUI:
                 try:
                     Service.horario_atualizar(op.get_id(), datetime.strptime(data, "%d/%m/%Y %H:%M"), confirmado, id_cliente, id_servico, id_profissional)
                     st.success("Horário atualizado com sucesso")
+                    time.sleep(2)
+                    st.rerun()
                 except ValueError as erro:
                     st.error(erro)
-                time.sleep(2)
-                st.rerun()
     def excluir():
         horario = Service.horario_listar()
         if len(horario) == 0: st.write("Nenhum horário cadastrado")
@@ -89,8 +89,8 @@ class ManterHorarioUI:
                 try:
                     Service.horario_excluir(op.get_id())
                     st.success("Horário excluído com sucesso")
+                    time.sleep(2)
+                    st.rerun()
                 except ValueError as erro:
                     st.error(erro)
-                time.sleep(2)
-                st.rerun()
 

@@ -23,7 +23,7 @@ class AtendimentoDAO(DAO):
             obj = Atendimento(id, datetime.strptime(data, '%d/%m/%Y %H:%M'), queixa_principal, historico_saude, avaliacao, prescricao)
             obj.set_id_horario(id_horario)
             obj.set_total(total)
-            obj.set_pago(pago)
+            obj.set_pago(bool(pago))
             obj.set_nota(nota)
             objs.append(obj)
         self.fechar()
@@ -39,7 +39,7 @@ class AtendimentoDAO(DAO):
             obj = Atendimento(row[0], datetime.strptime(row[1], '%d/%m/%Y %H:%M'), row[2], row[3], row[4], row[5])
             obj.set_id_horario(row[6])
             obj.set_total(row[7])
-            obj.set_pago(row[8])
+            obj.set_pago(bool(row[8]))
             obj.set_nota(row[9])
         self.fechar()
         return obj

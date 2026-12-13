@@ -15,7 +15,7 @@ class AbrirAgendaUI:
             try:
                 Service.abrir_agenda(data, horario_inicial, horario_final, intervalo, id_profissional=st.session_state["usuario_id"])
                 st.success("Agenda aberta com sucesso")
+                time.sleep(2)
+                st.rerun()
             except ValueError as erro:
                 st.error(erro)
-            time.sleep(2)
-            st.rerun()

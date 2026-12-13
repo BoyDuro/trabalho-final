@@ -10,7 +10,7 @@ class PagarAtendimentoUI():
         for i in atendimentos_gerais:
             id_horario = i.get_id_horario()
             h = Service.horario_listar_id(id_horario)
-            if i.get_pago() == False and h.get_id_cliente() == st.session_state["usuario_id"]:
+            if i.get_pago() == False and h is not None and h.get_id_cliente() == st.session_state["usuario_id"]:
                 atendimentos.append(i)
         if len(atendimentos) == 0: st.write("Nenhum atendimento disponível")
         else:

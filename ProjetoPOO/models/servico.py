@@ -5,7 +5,7 @@ class Servico:
         self.set_valor(valor)
 
     def set_id(self, id):
-        if id is not None and id <= 0: raise ValueError("Id deve ser positivo")
+        if id is not None and id < 0: raise ValueError("Id deve ser positivo")
         self.__id = id
     def set_descricao(self, descricao):
         if descricao == "": raise ValueError("Descrição deve ser informada")

@@ -70,8 +70,9 @@ class IndexUI:
         if op == "Visualizar Notas": VisualizarNotasUI.main()
     def sair_do_sistema():
         if st.sidebar.button("Sair"):
-            del st.session_state["usuario_id"]
-            del st.session_state["usuario_nome"]
+            for key in ("usuario_id", "usuario_nome", "usuario_tipo", "id_atendimento", "id_atendimento_inserir", "id_atendimento_atualizar"):
+                if key in st.session_state:
+                    del st.session_state[key]
             st.rerun()
 
 IndexUI.main()

@@ -26,10 +26,10 @@ class ManterServicoUI:
             try:
                 Service.servico_inserir(descricao, float(valor))
                 st.success("Serviço inserido com sucesso")
+                time.sleep(2)
+                st.rerun()
             except ValueError as erro:
                 st.error(erro)
-            time.sleep(2)
-            st.rerun()
     def atualizar():
         servicos = Service.servico_listar()
         if len(servicos) == 0: st.write("Nenhum serviço cadastrado")
@@ -42,22 +42,22 @@ class ManterServicoUI:
                     id = op.get_id()
                     Service.servico_atualizar(id, descricao, float(valor))
                     st.success("Serviço atualizado com sucesso")
+                    time.sleep(2)
+                    st.rerun()
                 except ValueError as erro:
                     st.error(erro)
-                time.sleep(2)
-                st.rerun()
     def excluir():
         servicos = Service.servico_listar()
         if len(servicos) == 0: st.write("Nenhum serviço cadastrado")
         else:
             op = st.selectbox("Exclusão de Serviços", servicos)
-            try:
-                if st.button("Excluir"): 
+            if st.button("Excluir"): 
+                try:
                     id = op.get_id()
                     Service.servico_excluir(id)
                     st.success("Serviço excluído com sucesso")
-            except ValueError as erro:
-                st.error(erro)
-            time.sleep(2)
-            st.rerun()
+                    time.sleep(2)
+                    st.rerun()
+                except ValueError as erro:
+                    st.error(erro)
 

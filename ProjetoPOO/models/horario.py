@@ -6,12 +6,13 @@ class Horario:
         self.set_data(data)
         self.set_disponivel(True)
         self.set_confirmado(False)
-        self.set_id_cliente(0)
-        self.set_id_servico(0)
-        self.set_id_profissional(0)
+        self.set_id_cliente(None)
+        self.set_id_servico(None)
+        self.set_id_profissional(None)
 
     def set_id(self, id): self.__id = id
-    def set_data(self, data): 
+    def set_data(self, data):
+        if not isinstance(data, datetime): raise ValueError("Data inválida.")
         if data.year < 2025: raise ValueError("Data anterior ao ano de 2025.")
         self.__data = data
     def set_confirmado(self, confirmado): self.__confirmado = confirmado
